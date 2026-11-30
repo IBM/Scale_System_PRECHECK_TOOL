@@ -2298,6 +2298,21 @@ class HealthCheckManager:
         print("    subsystem could allow local privilege escalation (CVE-2026-31431, RHEL 8/9)")
         print("    Check if your system is impacted: https://www.ibm.com/support/pages/node/7272714")
         print("=" * 80)
+        print("\n⚠️  FLASH: Do not upgrade to ESS 6.2.3.6, 6.2.3.7, 7.0.1.0, 7.0.1.1 and 7.0.1.2 if your")
+        print("    Storage Scale System meets the conditions described below. Nodes with any version of")
+        print("    ConnectX adapters connected to a non-NVIDIA switch AND configured with VLANs may")
+        print("    experience intermittent ping failures, connectivity issues, or failed or slow protocol")
+        print("    services after an upgrade to ESS 6.2.3.6, 6.2.3.7, 7.0.1.0, 7.0.1.1 and 7.0.1.2.")
+        print("    The issue has caused outages due to networking problems.")
+        print("\n    Symptoms:")
+        print("      - Ping failures or intermittent network connectivity on a protocol node")
+        print("      - Protocol services fail or take longer than expected")
+        print("      - Possible loss in filesystem availability due to network connectivity failures")
+        print("      - Example in mmfs.log when under high load:")
+        print("        [W] The TCP connection to IP address xxx.xxx.x.x localhost.localdomain<c0n31>:[1]")
+        print("        (socket 185) state is unexpected: state=1 ca_state=4 snd_cwnd=1 snd_ssthresh=5")
+        print("        unacked=1 probes=0 backoff=7 retransmits=7 rto=26624000")
+        print("=" * 80)
 
         for i, checker in enumerate(self.checkers, 1):
             if "Storage Firmware" in checker.component_name:

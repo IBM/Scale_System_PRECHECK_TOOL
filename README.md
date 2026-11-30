@@ -79,6 +79,24 @@ IBM Storage Scale Systems is affected by a security vulnerability identified in 
 
 ---
 
+### ⚠️ FLASH: Do not upgrade to ESS 6.2.3.6, 6.2.3.7, 7.0.1.0, 7.0.1.1 and 7.0.1.2 if affected by the ConnectX/VLAN network issue
+
+Do not upgrade to ESS 6.2.3.6, 6.2.3.7, 7.0.1.0, 7.0.1.1 and 7.0.1.2 if your Storage Scale System meets the conditions described below. Nodes with any version of ConnectX adapters connected to a non-NVIDIA switch **and** configured with VLANs may experience intermittent ping failures, connectivity issues, or failed or slow protocol services after an upgrade to ESS 6.2.3.6, 6.2.3.7, 7.0.1.0, 7.0.1.1 and 7.0.1.2. The issue has caused outages due to networking problems.
+
+**Symptoms:**
+- Ping failures or intermittent network connectivity on a protocol node
+- Protocol services fail or take longer than expected
+- Possible loss in filesystem availability due to network connectivity failures
+- Example in mmfs.log when under high load:
+
+  ```
+  [W] The TCP connection to IP address xxx.xxx.x.x localhost.localdomain<c0n31>:[1]
+  (socket 185) state is unexpected: state=1 ca_state=4 snd_cwnd=1 snd_ssthresh=5
+  unacked=1 probes=0 backoff=7 retransmits=7 rto=26624000
+  ```
+
+---
+
 ## Prerequisites
 
 - Requires Python 3.10 or newer to run this tool
